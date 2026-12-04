@@ -1,0 +1,28 @@
+{
+  "slug": "HolderTheorem",
+  "issue": "TuriMath/holder-theorem#1",
+  "tier": 3,
+  "source": "O. H\u00f6lder, Math. Ann. 28 (1887) 1-13; Wikipedia, H\u00f6lder's theorem",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {
+    "formalize_rounds": 1,
+    "equiv": 1,
+    "prove": 1
+  },
+  "mathlib_lemmas": [
+    "Complex.Gamma_add_one",
+    "Complex.Gamma_ne_zero",
+    "Complex.differentiableAt_Gamma",
+    "iteratedDeriv_succ",
+    "MonomialOrder.lex",
+    "MonomialOrder.degree_mul",
+    "MonomialOrder.degree_add_of_lt",
+    "MvPolynomial.funext",
+    "Polynomial.eq_of_infinite_eval_eq"
+  ],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Not H\u00f6lder's descent on psi directly: (S1) a lex-minimal Gamma-relation in C[X][Z] is a sigma-eigenvector up to c(X); (S2) substitute Gamma^(k)=Gamma*W_k(psi,psi',...) and compare top two V-degrees (LemmaM, with PolyDiff: no rational function telescopes the shifts of psi^(j)); Gamma facts only used for Gamma^(k)(z+1)=z Gamma^(k)(z)+k Gamma^(k-1)(z). Proof built with parallel sub-agents, one file each."
+}
