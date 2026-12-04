@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+cde32c9a988e19ee28d244c32337790a134052ca075614a760e5b650993f1f20  Theorems/HolderTheorem/A.lean
+08c8f5f23c567f8e8b7819befbb8fc5a6fa315ecafa4f861cd1e83a621064032  Theorems/HolderTheorem/B.lean
+bef35f1603de261181ae03e9ef6297814e255bafb031b24c83625f15ab6513b8  Theorems/HolderTheorem/Equiv.lean
