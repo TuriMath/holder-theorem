@@ -1,27 +1,22 @@
-# <Theorem name>
+# Hölder's theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+For every `n : ℕ`, there is no non-zero polynomial `P ∈ ℂ[X; Y₀, …, Yₙ]` (in `n + 2` commuting variables) such that `P(z; Γ(z), Γ′(z), …, Γ⁽ⁿ⁾(z)) = 0` for every `z ∈ ℂ ∖ ℤ_{≤0}`, where `Γ` is `Complex.Gamma` and `Γ⁽ᵏ⁾` is its `k`-th complex derivative. In other words, the gamma function satisfies no algebraic differential equation.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Hölder's theorem"; O. Hölder, *Math. Ann.* 28 (1887) 1–13.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/HolderTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+This is not Hölder's original descent on `ψ = Γ′/Γ` carried out directly. **(S1)** Take a lex-minimal relation for `Γ` in `ℂ[X][Z]`; the shift `z ↦ z + 1` maps it to a multiple of itself up to a polynomial factor `c(X)` (an eigenvector up to `c(X)`). **(S2)** Substitute `Γ⁽ᵏ⁾ = Γ · W_k(ψ, ψ′, …)` and compare the top two degrees in the `ψ`-variables (`LemmaM`). `PolyDiff` shows that no rational function telescopes the shifts of `ψ⁽ʲ⁾`. The only facts about `Γ` used are `Γ⁽ᵏ⁾(z+1) = z Γ⁽ᵏ⁾(z) + k Γ⁽ᵏ⁻¹⁾(z)` and that `Γ` has no zeros.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `Complex.Gamma_add_one`, `Complex.Gamma_ne_zero`, `Complex.differentiableAt_Gamma`, `iteratedDeriv_succ`, `MonomialOrder.lex`, `MonomialOrder.degree_mul`, `MonomialOrder.degree_add_of_lt`, `MvPolynomial.funext`, `Polynomial.eq_of_infinite_eval_eq`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
